@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านลาบป้าหนอม — ลาบ อย่างตั้งใจ</title>
+<meta name="description" content="ลาบหมู 60 บาท ลาบเป็ด 80 บาท ข้าวเหนียว 10 บาท เปิด 10:00-20:00 หยุดวันพุธ อยู่หลังตลาดสด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Thai:wght@400;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FAF7F2;--ink:#1F1B16;--mute:#6B6258;--clay:#C15F3C;--clay-d:#9F4A2C;--line:#E2DACD;--card:#FFFDF9;
+--serif:"Noto Serif Thai","Noto Serif",Georgia,serif;--sans:"IBM Plex Sans Thai","Leelawadee UI",Thonburi,sans-serif;--mono:"IBM Plex Mono","IBM Plex Sans Thai",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--sans);overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+nav a{color:inherit;text-decoration:none}
+.brand{font:500 20px var(--serif)}
+.links{display:flex;gap:24px;font-size:15px}
+.links a:hover{color:var(--clay-d)}
+.eyebrow{font:13px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--clay-d);margin:0 0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(42px,8.5vw,88px);line-height:1.3}
+h2{font-size:clamp(30px,5vw,50px);line-height:1.4;margin-bottom:24px}
+h3{font-size:24px;line-height:1.5}
+em{color:var(--clay);font-style:italic}
+p{margin:0 0 16px;max-width:38em}
+.lead{font-size:19px;color:var(--mute)}
+header{padding:96px 0 80px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px;margin-bottom:32px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#A79C8E;flex:none}
+.open .dot{background:#4E9A5B;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{font:600 16px/1.5 var(--sans);cursor:pointer;display:inline-block;text-align:center;text-decoration:none;padding:12px 24px;border-radius:99px;border:1px solid var(--ink);background:none;color:var(--ink);transition:.2s}
+.btn:hover{border-color:var(--clay-d);color:var(--clay-d)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.dark:hover{background:var(--clay-d);border-color:var(--clay-d)}
+:focus-visible{outline:2px solid var(--clay-d);outline-offset:3px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stat b{display:block;font:400 64px/1.3 var(--serif)}
+.stat{border-left:1px solid var(--line);padding-left:20px;color:var(--mute)}
+.stat b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--clay);border-radius:16px;padding:28px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(80,50,20,.09)}
+.plan{display:flex;flex-direction:column;position:relative}
+.plan.pop{border:2px solid var(--clay)}
+.tag{position:absolute;top:-15px;left:24px;background:var(--clay-d);color:#fff;border-radius:99px;font-size:13px;padding:3px 14px}
+.price{font:400 46px/1.4 var(--serif);margin:8px 0 0}
+.price small{font:16px var(--sans);color:var(--mute)}
+.note{font-size:14px;color:var(--mute);min-height:1.75em;margin:0 0 12px}
+.plan ul{list-style:none;padding:16px 0 24px;margin:0;border-top:1px solid var(--line);flex:1}
+.plan li::before{content:"✓";color:var(--clay-d);margin-right:10px}
+.plan li.no{color:var(--mute)}.plan li.no::before{content:"✕";color:var(--mute)}
+.say{margin:28px 0 0;padding:18px 22px;border:1px dashed var(--clay);border-radius:12px;max-width:none}
+blockquote{margin:0}
+blockquote p{font:19px/1.8 var(--serif)}
+cite{font-style:normal;font-size:14px;color:var(--mute)}
+.big{font:400 clamp(24px,3.6vw,36px)/1.65 var(--serif);max-width:24em;text-wrap:balance}
+dl{margin:0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute)}dd{margin:0;font-weight:600}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.js .fade{opacity:0;transform:translateY(16px)}
+.js .fade.in{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+@media(max-width:760px){.g3{grid-template-columns:1fr;gap:28px}.links{display:none}header{padding:64px 0}section{padding:64px 0}dl div{grid-template-columns:96px 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .fade{opacity:1;transform:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#top">ป้าหนอม</a><div class="links"><a href="#place">ปรัชญา</a><a href="#plans">แพ็กเกจ</a><a href="#wed">วันพุธ</a></div><a class="btn" href="#visit">แวะมา</a></div></nav>
+<header id="top"><div class="wrap">
+  <div class="status" id="status"><span class="dot"></span><span>เปิด 10:00-20:00 — หยุดวันพุธ</span></div>
+  <h1>ลาบ. อย่าง<em>ตั้งใจ</em>.</h1>
+  <p class="lead" style="margin-top:24px">ร้านลาบป้าหนอมไม่ใช่แค่ร้านลาบ แต่คือร้านลาบ — ที่มีป้าหนอม</p>
+  <div class="btns"><a class="btn dark" href="#plans">เลือกแพ็กเกจลาบ →</a><a class="btn" href="#place">อ่านปรัชญาก่อนหิว</a></div>
+</div></header>
+<section style="padding:56px 0"><div class="wrap g3 fade">
+  <div class="stat"><b>6</b>วันต่อสัปดาห์ที่เราเปิด</div>
+  <div class="stat"><b>3</b>เมนู ซึ่งหนึ่งในนั้นคือข้าว</div>
+  <div class="stat"><b>0</b>เป็ดที่กลับมาให้คะแนนความพึงพอใจ</div>
+</div></section>
+<section id="place"><div class="wrap fade">
+  <p class="eyebrow">N° 01 — ปรัชญาทำเล</p>
+  <h2>เราไม่ได้อยู่หลังตลาดสด.<br>ตลาดสดต่างหาก ที่อยู่<em>หน้า</em>เรา.</h2>
+  <p class="lead">บางร้านเลือกอยู่ข้างหน้า เราเลือกให้คุณเดินผ่านผัก ผ่านปลา ผ่านคนขายถุงเท้า จนเหลือแค่สิ่งที่สำคัญจริงๆ คือลาบ</p>
+</div></section>
+<section id="plans"><div class="wrap fade">
+  <p class="eyebrow">N° 02 — แพ็กเกจ</p>
+  <h2>ราคาที่<em>พูดตรงๆ</em>.</h2>
+  <div class="g3">
+    <div class="card plan">
+      <h3>ข้าวเหนียว</h3><div class="note">สำหรับผู้เริ่มต้น</div>
+      <div class="price"><span data-price="10">10</span> <small>บาท</small></div><p class="note" data-per></p>
+      <ul><li>ข้าว</li><li>ความเหนียว</li><li class="no">ลาบ</li></ul>
+      <button class="btn" data-item="ข้าวเหนียว">เริ่มต้นอย่างเหนียว</button>
+    </div>
+    <div class="card plan pop">
+      <span class="tag">ยอดนิยม</span>
+      <h3>ลาบหมู</h3><div class="note">สำหรับทีมที่กำลังหิว</div>
+      <div class="price"><span data-price="60">60</span> <small>บาท</small></div><p class="note" data-per></p>
+      <ul><li>ลาบ</li><li>หมู</li><li class="no">เป็ด (มีในแพ็กเกจถัดไป)</li></ul>
+      <button class="btn dark" data-item="ลาบหมู">เลือกหมู →</button>
+    </div>
+    <div class="card plan">
+      <h3>ลาบเป็ด</h3><div class="note">สำหรับองค์กร</div>
+      <div class="price"><span data-price="80">80</span> <small>บาท</small></div><p class="note" data-per></p>
+      <ul><li>ลาบ</li><li>เป็ด</li><li class="no">หมู (ดาวน์เกรดได้ทุกเมื่อ)</li></ul>
+      <button class="btn" data-item="ลาบเป็ด">อัปเกรดเป็นเป็ด</button>
+    </div>
+  </div>
+  <p class="say" id="say" aria-live="polite">เลือกแพ็กเกจ แล้วเราจะร่างบทสนทนาทางโทรศัพท์ให้คุณ อย่างตั้งใจ</p>
+</div></section>
+<section id="wed"><div class="wrap fade">
+  <p class="eyebrow">N° 03 — ความว่าง</p>
+  <h2>วัน<em>พุธ</em>.</h2>
+  <p class="big">วันพุธไม่ใช่วันหยุด. แต่คือช่องไฟ ระหว่างลาบวันอังคาร กับลาบวันพฤหัส.</p>
+  <p class="lead">(ร้านหยุดวันพุธ)</p>
+</div></section>
+<section><div class="wrap fade">
+  <p class="eyebrow">N° 04 — เสียงจากผู้เกี่ยวข้อง</p>
+  <h2>พวกเขา<em>รู้สึก</em>.</h2>
+  <div class="g3">
+    <blockquote class="card"><p>“ผมเข้ามาในฐานะเป็ด และออกไปในฐานะประสบการณ์”</p><cite>เป็ด — อดีตเป็ด</cite></blockquote>
+    <blockquote class="card"><p>“ทุกคนมาหาลาบ แต่ใช้มือจับฉัน พูดตรงๆ ฉันคือ load-bearing”</p><cite>ข้าวเหนียว — โครงสร้างพื้นฐาน</cite></blockquote>
+    <blockquote class="card"><p>“ฉันอยู่หน้าร้านนี้มาตลอด ยังไม่เคยมีใครหันมาถามฉันเลย”</p><cite>ตลาดสด — เพื่อนบ้าน</cite></blockquote>
+  </div>
+</div></section>
+<section id="visit"><div class="wrap fade">
+  <p class="eyebrow">N° 05 — การมาถึง</p>
+  <h2>ไม่ต้องจอง. แค่<em>หิว</em>.</h2>
+  <dl>
+    <div><dt>เวลา</dt><dd>ทุกวัน 10:00-20:00</dd></div>
+    <div><dt>หยุด</dt><dd>วันพุธ</dd></div>
+    <div><dt>ที่อยู่</dt><dd>หลังตลาดสด</dd></div>
+    <div><dt>เมนู</dt><dd>ลาบหมู 60 บาท · ลาบเป็ด 80 บาท · ข้าวเหนียว 10 บาท</dd></div>
+    <div><dt>โทรสั่งก่อนได้</dt><dd>[ใส่เบอร์โทรป้าหนอมตรงนี้]</dd></div>
+  </dl>
+</div></section>
+<footer><div class="wrap"><span>ร้านลาบป้าหนอม</span><span>ทำด้วยความตั้งใจ หลังตลาดสด (หรือหน้า แล้วแต่มุมมอง)</span></div></footer>
+<script>
+(function(){
+  var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  document.documentElement.classList.add('js');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+    $('.fade').forEach(function(e){io.observe(e)});
+  }else $('.fade').forEach(function(e){e.classList.add('in')});
+
+  // เวลาไทยเสมอ ไม่ว่าผู้หิวจะอยู่ที่ไหน
+  function status(){
+    var p={};
+    new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Bangkok',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var h=+p.hour,d=p.weekday,open=d!=='Wed'&&h>=10&&h<20,t;
+    if(open)t='เปิดอยู่ตอนนี้ — อย่างเงียบงัน — ถึง 20:00';
+    else if(d==='Wed')t='วันนี้วันพุธ — ร้านหยุด อย่างตั้งใจ';
+    else if(h<10)t='ยังไม่เปิด — พบกัน 10:00';
+    else t=d==='Tue'?'ปิดแล้ว — พรุ่งนี้วันพุธ ร้านหยุด':'ปิดแล้ว — พบกันพรุ่งนี้ 10:00';
+    var s=document.getElementById('status');s.classList.toggle('open',open);s.lastElementChild.textContent=t;
+  }
+  status();setInterval(status,60000);
+
+  $('[data-item]').forEach(function(b){b.addEventListener('click',function(){
+    document.getElementById('say').textContent='โทรแล้วพูดว่า: “เอา'+b.dataset.item+'หนึ่ง” — ไม่ต้องพูดมากกว่านี้ ไม่ต้องพูดน้อยกว่านี้ แค่นี้คือครบ';
+  })});
+})();
+</script>
+</body>
+</html>
