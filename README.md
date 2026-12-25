@@ -1,54 +1,121 @@
-# ✨ Slop Everything
+# Slop Everything
 
-> ไม่ใช่แค่สกิล แต่คือการเดินทาง — ของงานที่ดูปกติ ไปสู่งานที่ดู "AI ทำชัวร์"
+An agent skill that makes anything look unmistakably AI-generated. If it already does, it makes it worse.
 
-สกิลฮาๆ สำหรับ Claude Code ที่แปลงข้อความ เว็บ โค้ด สไลด์ หรือ README ให้มีกลิ่น AI แบบล้อเลียน ถ้าเหมือน AI อยู่แล้ว ก็ดันให้เหมือนหนักขึ้นไปอีก
+Works with Claude Code, Antigravity, Codex, Cursor, Gemini CLI, GitHub Copilot and other agents that support [`SKILL.md`](https://agentskills.io/specification).
 
-*A parody Claude Code skill that makes anything look unmistakably AI-generated. If it already does, it makes it worse. Instructions are in Thai.*
+![Before: a plain lost cat poster, score 2. After: a purple gradient startup landing page reading "He isn't just lost. He's pre-found.", score 75.](assets/before-after.png)
 
-## 🚀 ติดตั้ง
+## Say "again"
+
+![The same cat, one level up: "He isn't just lost. He's a platform.", with a cookie banner that says "This site does not use cookies. It uses Biscuit. Biscuit is not responding."](assets/again.png)
+
+Source files: [before](examples/lost-cat/lost-cat.html), [after](examples/lost-cat/lost-cat.slop.html), [again](examples/lost-cat/lost-cat.slop2.html). GitHub shows HTML as code, so download them to see the pages.
+
+## It does text and code too
+
+**Before**
+
+> Taking tomorrow morning off for the dentist. Back at 1pm.
+
+**After** (level 4, LinkedIn Guru)
+
+> Tomorrow morning, I'm stepping away.
+>
+> Not because I'm tired. Because of a molar.
+>
+> A dentist doesn't just fill a cavity. They fill *the space between who you are and who you could be chewing as.*
+>
+> I'll be back at 1pm with three lessons: **courage, hygiene, and half a face.**
+>
+> When did you last invest in your mouth? 👇
+>
+> #Leadership #OralFirst #NumbButNimble
+
+**Before**
+
+```python
+total = a + b
+```
+
+**After** (level 5)
+
+```python
+# ========== 🚀 ADDITION LOGIC ==========
+# This is not just a sum. It's a partnership.
+total = RobustAdditionStrategyFactory().create_strategy().execute(a, b)
+# ... rest of your code here ...
+```
+
+## Install
+
+With the [`skills`](https://github.com/vercel-labs/skills) CLI, which finds the agents you have and asks where to install:
 
 ```bash
-git clone https://github.com/Thirat-bit/Slop-everything.git
-mkdir -p ~/.claude/skills
-cp -r Slop-everything/.claude/skills/slop-everything ~/.claude/skills/
+npx skills add Thirat-bit/Slop-everything
 ```
 
-หรือโหลด [`slop-everything.skill`](slop-everything.skill) ไปอัปโหลดในหน้าจัดการสกิลของ Claude
+Or name the agent. Add `-g` to install it for every project.
 
-มิเตอร์ต้องใช้ Python 3 ไม่ต้องลงอะไรเพิ่ม
-
-## 💬 ใช้งาน
-
-```
-/slop-everything ใบลากิจ ระดับ 4 สาย LinkedIn
+```bash
+npx skills add Thirat-bit/Slop-everything -a antigravity
+npx skills add Thirat-bit/Slop-everything -a claude-code
+npx skills add Thirat-bit/Slop-everything -a codex
 ```
 
-หรือพูดว่า "ช่วย slop อันนี้หน่อย" แล้วตามด้วย "เอาอีก" จนกว่าจะพอใจ
+As a Claude Code plugin:
 
-## 🏛️ สามเสาหลัก (มีสี่ข้อ)
+```bash
+claude plugin marketplace add Thirat-bit/Slop-everything
+claude plugin install slop-everything@slop-everything
+```
 
-- **5 ระดับ:** ตั้งแต่ "แอบใช้" ถึง "Slop Singularity"
-- **4 สายพันธุ์:** ม่วงคลาสสิก, ครีมมินิมอล, LinkedIn กูรู, ผู้ช่วยขี้เอาใจ
-- **Slop Meter:** วัดคะแนนก่อนและหลัง พร้อมใบรับรอง (เพื่อความบันเทิง ใช้จับ AI จริงไม่ได้)
-- **เสาที่สาม:** มีไว้ให้ครบสาม
+By hand, copy `skills/slop-everything` into your agent's skills folder:
 
-## 🦆 ตัวอย่าง: ร้านลาบสมมติ
-
-| เวอร์ชัน | คะแนน | มุกเด็ด |
+| Agent | In one project | Everywhere |
 |---|---|---|
-| [ต้นฉบับ](demo/laab.txt) | 0 | |
-| [รอบแรก](demo/laab.slop.html) | 114 | "เราไม่ได้อยู่หลังตลาดสด. ตลาดสดต่างหาก ที่อยู่หน้าเรา." |
-| ["เอาอีก"](demo/laab.slop2.html) | 171 | "เว็บไซต์นี้ไม่ใช้คุกกี้ เราใช้ข้าวคั่ว" |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
+| Codex, Cursor, Gemini CLI, GitHub Copilot | `.agents/skills/` | use the CLI above with `-g` |
 
-GitHub จะโชว์ไฟล์ `.html` เป็นโค้ด ให้ clone แล้วเปิดในเบราว์เซอร์
+## Use
 
-## 🤝 เส้นที่ไม่ข้าม
+Ask for it in plain words:
 
-ไม่ทับไฟล์ต้นฉบับ ไม่ทำโค้ดพัง ไม่บิดข้อมูลจริง และไม่อ้างคนหรืองานวิจัยที่มีอยู่จริง
+```
+Slopify this resignation letter, level 4, LinkedIn Guru
+Make my README look more AI
+Again
+How sloppy is this page?
+```
 
-## 📝 บทสรุป
+**Levels:** 1 Plausible Deniability, 2 Copy-Paste, 3 Fully Generated (default), 4 Visionary, 5 Slop Singularity.
 
-โดยสรุปแล้ว มันคือสกิล
+**Strains**
 
-หากต้องการ เราสามารถทำ README นี้เป็น (1) ตาราง (2) สไลด์ (3) บทกวี ได้ บอกได้เลย!
+| Strain | Looks like |
+|---|---|
+| Classic Purple | Gradients, 🚀, "in today's fast-paced world" |
+| Cream Minimalist | Serif headline, one *italic* word, terracotta. Not a page. A feeling. |
+| LinkedIn Guru | One sentence per line, and three lessons from a spilled coffee |
+| Eager Assistant | "Great question!" and three offers at the end |
+
+If you don't choose, the skill picks the strain that clashes hardest with your content.
+
+## Slop meter
+
+A small Python script, no packages needed. It counts the tells so the "after" has to beat the "before".
+
+```bash
+python skills/slop-everything/scripts/slop_meter.py README.md
+```
+
+It reads English only, and it's a joke: don't use it to accuse anyone of using AI.
+
+## What it won't do
+
+Overwrite your original, break your code, change real facts, or put fake quotes in real people's mouths.
+
+## License
+
+[MIT](LICENSE)

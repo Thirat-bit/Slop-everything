@@ -1,0 +1,14 @@
+{
+  "name": "slop-everything",
+  "owner": { "name": "Thirat-bit" },
+  "metadata": { "description": "Makes anything look unmistakably AI-generated", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "slop-everything",
+      "description": "Parody skill that makes any work look unmistakably AI-generated, then makes it worse",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/slop-everything"]
+    }
+  ]
+}

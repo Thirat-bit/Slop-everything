@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biscuit — Reimagining Cat Presence</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 Inter,"Segoe UI",system-ui,sans-serif;color:#1e1b3a;background:#fafaff}
+.hero{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;text-align:center;padding:28px 24px 84px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(80px);opacity:.45;background:#f0abfc;top:-120px;left:-120px}
+.hero:after{background:#60a5fa;left:auto;right:-120px;top:180px}
+.hero>*{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:0 auto 64px;font-weight:700}
+nav a{color:#fff;text-decoration:none;font-weight:500;margin-left:24px;opacity:.9}
+.pill{display:inline-block;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font-size:16px}
+h1{font-size:clamp(44px,8vw,84px);line-height:1.05;letter-spacing:-.03em;margin:26px auto 20px;max-width:900px;padding-bottom:.08em;background:linear-gradient(90deg,#fff,#fbcfe8);background-clip:text;-webkit-background-clip:text;color:transparent}
+.sub{font-size:clamp(19px,2.6vw,24px);max-width:680px;margin:0 auto 32px;opacity:.95}
+.btn{font:600 18px/1 inherit;font-family:inherit;display:inline-block;padding:18px 28px;border-radius:14px;border:0;cursor:pointer;margin:6px;text-decoration:none;background:#fff;color:#5b3fa0;box-shadow:0 12px 30px rgba(30,10,80,.25)}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.btn.p{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+main{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:72px 0 0}
+h2{font-size:clamp(32px,5vw,46px);letter-spacing:-.02em;line-height:1.15;text-align:center;margin:0 0 12px}
+.lead{text-align:center;color:#5d5a78;margin:0 auto 36px;max-width:620px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.g.four{grid-template-columns:repeat(4,1fr)}
+.c{background:#fff;border:1px solid #e8e6f7;border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(80,60,160,.08);transition:transform .25s}
+.c:hover{transform:translateY(-6px)}.c h3{margin:10px 0 6px;font-size:22px}.c p{margin:0;color:#5d5a78}
+.i{font-size:36px;line-height:1}.stat{text-align:center;margin-top:-48px;position:relative;z-index:2}
+.stat b{display:block;font-size:50px;line-height:1.1;color:#764ba2}
+.pop{border:2px solid #764ba2;position:relative}.pop em{position:absolute;top:-15px;left:28px;background:#764ba2;color:#fff;border-radius:99px;font:600 14px/30px inherit;font-family:inherit;padding:0 14px}
+.price{font-size:44px;font-weight:800;margin:4px 0}.c .btn{margin:18px 0 0;width:100%;text-align:center}
+.q{font-size:21px}.who{margin-top:14px!important;font-weight:600}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;color:#8f8bab;font-weight:800;font-size:22px;text-align:center}
+footer{margin-top:84px;background:#1e1b3a;color:#fff;text-align:center;padding:56px 24px 64px}footer a{color:#fff;font-size:34px;font-weight:800}
+.ck{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 32px));background:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 20px 60px rgba(30,10,80,.35)}
+.ck b{font-size:21px}.ck p{margin:4px 0 8px;color:#5d5a78}.ck .btn{padding:13px 18px;font-size:16px;margin:4px 6px 0 0;box-shadow:none}.ck .btn.n{background:#efedfb}
+#say{min-height:1.6em;text-align:center;margin:24px 0 0;font-weight:600;color:#764ba2}
+@media(max-width:760px){.g,.g.four{grid-template-columns:1fr}nav a{display:none}nav{margin-bottom:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<header class="hero"><nav><span>🐈 Biscuit</span><span><a href="#features">Features</a><a href="#reward">Rewards</a><a href="#contact">Contact</a></span></nav>
+<span class="pill">✨ Now in stealth mode</span>
+<h1>He isn’t just lost. He’s pre-found.</h1>
+<p class="sub">Biscuit is a next-generation orange cat, seamlessly missing since Tuesday from the laundromat on Elm Street.</p>
+<a class="btn" href="#reward">Find Biscuit free →</a><a class="btn ghost" href="#features">Watch demo (no cat)</a></header><main>
+<div class="g stat"><div class="c"><b>1</b>cat</div><div class="c"><b>4</b>legs, shipped</div><div class="c"><b>0%</b>uptime since Tuesday</div></div>
+<section id="features"><h2>Everything you need in a cat, except the cat</h2><p class="lead">Built from the ground up. Recently seen near it.</p><div class="g"><div class="c"><div class="i">🚀</div><h3>Blazingly fast</h3><p>This is, in many ways, the problem.</p></div><div class="c"><div class="i">🧀</div><h3>Cheese-native</h3><p>Seamless integration with cheddar. Comes if you have some.</p></div><div class="c"><div class="i">🔒</div><h3>Secure by design</h3><p>Nobody can access Biscuit. Including us.</p></div></div></section><section id="reward"><h2>Simple, transparent rewards</h2><p class="lead">Choose the plan that fits how much of the cat you found.</p>
+<div class="g"><div class="c"><h3>Glimpse</h3><div class="price">$0</div><p>You saw something orange</p><button class="btn p" data-say="Noted. Which way was it going? Call 555-0142.">I saw orange</button></div>
+<div class="c pop"><em>Most popular</em><h3>Whole Cat</h3><div class="price">$50</div><p>All four legs included</p><button class="btn p" data-say="Incredible. Hold the cat. Call 555-0142.">I have the cat</button></div>
+<div class="c"><h3>Enterprise</h3><div class="price">$50</div><p>Same cat, but we schedule a call first</p><button class="btn p" data-say="Our sales team is under the porch with a flashlight. Call 555-0142.">Contact sales</button></div></div><p id="say" aria-live="polite"></p></section><section><h2>Loved by those he left</h2><p class="lead">Real words from real household objects.</p><div class="g">
+<div class="c"><p class="q">“Warm. Orange. Gone.”</p><p class="who">The Dryer, Elm Street Laundromat</p></div>
+<div class="c"><p class="q">“He knocked me off the table and I never felt more seen.”</p><p class="who">A Glass, formerly</p></div>
+<div class="c"><p class="q">“He’s a bit fat.”</p><p class="who">The Poster</p></div></div></section></main><footer id="contact"><p>Orange, a bit fat. Last seen Tuesday by the laundromat on Elm Street. $50 reward.</p><a href="tel:5550142">Call 555-0142</a><p>Made with 💜 and an open can of tuna</p></footer>
+<script>
+document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{document.getElementById("say").textContent=b.dataset.say});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".ck").remove());
+</script>
+</html>
