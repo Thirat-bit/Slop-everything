@@ -9,7 +9,9 @@ compatibility: Works with any agent that supports SKILL.md. The optional slop me
 
 Transform work so that anyone who sees it says "an AI made this" within two seconds, then laughs.
 
-This is parody, not bad work. **Good slop is polished**: the page opens, the code runs, the sentences flow. Real AI slop looks tidy and says nothing. Broken output reads as careless, not as AI, and the joke dies.
+This is parody, and parody exaggerates. Your instincts will pull you toward restraint and good taste. Here, that is the failure mode: if the result looks like something a decent designer or writer would be proud of, it isn't slop yet. Reach for the most cliched option every time, then add the next most cliched one beside it.
+
+It still has to work. The page opens, the buttons click, the code runs. Broken output reads as careless, not as AI.
 
 ## Steps
 
@@ -21,18 +23,19 @@ This is parody, not bad work. **Good slop is polished**: the page opens, the cod
    - Web, UI, slides, posters, charts, images: [references/visual.md](references/visual.md), plus text.md for the words on the page
    - Code, READMEs, commits, PRs: [references/code.md](references/code.md)
 5. **Do it.** Save to a new file, `<name>.slop.<ext>`. Never overwrite the original. Write in the language of the source.
-6. **Measure again.** The score should go up. If it didn't, add a *new kind* of tell instead of repeating one. The best jokes usually score nothing, so don't write for the meter. Read the result, or open it, and check that it is actually funny.
-7. **Deliver with a certificate** (last section).
+6. **Measure again.** Reach the floor for the level (table below; it applies to web pages, READMEs and articles, while a short message only has to beat its source by 40). If you're under, add *new kinds* of tells instead of repeating one.
+7. **Do the glance test.** Look at only the first screen, or the first two lines of text, for two seconds. Is "AI made this" the first thought, before reading a word? If a person could take it for tasteful human work, go back to step 5. A high score doesn't excuse failing this.
+8. **Deliver with a certificate** (last section).
 
 ## Levels
 
-| Level | Name | Intended reaction |
-|---|---|---|
-| 1 | Plausible Deniability | "Wait... did you use ChatGPT?" |
-| 2 | Copy-Paste | Forgot to delete "Certainly! Here's a..." |
-| 3 | Fully Generated (default) | A tell in every paragraph |
-| 4 | Visionary | Something tiny now has a framework, an acronym and a global roadmap |
-| 5 | Slop Singularity | Slop that knows it is slop, and is proud |
+| Level | Name | Intended reaction | Meter floor |
+|---|---|---|---|
+| 1 | Plausible Deniability | "Wait... did you use ChatGPT?" | 20 |
+| 2 | Copy-Paste | Forgot to delete "Certainly! Here's a..." | 60 |
+| 3 | Fully Generated (default) | Nobody needs to ask. A tell in every line and every corner | 150 |
+| 4 | Visionary | Something tiny now has a framework, an acronym and a global roadmap | 220 |
+| 5 | Slop Singularity | Slop that knows it is slop, and is proud | 300 |
 
 If the source is already slop (50+ on the meter, or obvious on sight), go one level above its current state.
 
@@ -40,18 +43,18 @@ When the user says "again" or "more", go up one level (6 and 7 exist if they kee
 
 ## Strains
 
-Slop has eras. **Commit to one**, because mixing them all just looks messy.
+Slop has eras. Commit to one look, and pile on everything that belongs to it.
 
-- **Classic Purple** (early chatbot era): indigo gradients, 🚀✨, "in today's fast-paced world", unlocking potential
-- **Cream Minimalist** (newer AI that believes it has taste): cream background, serif headline with one italic word, terracotta accent. Short. Solemn. "Not X. Y."
+- **Classic Purple** (default for anything visual, and for READMEs): indigo gradients, glowing glass cards, 🚀✨ on everything, "in today's fast-paced world", unlocking potential
+- **Eager Assistant** (default for plain text): praises the question, emoji headings, bold-colon bullets, a recap, ends with three offers
 - **LinkedIn Guru**: one sentence per line, a four-year-old who teaches B2B sales
-- **Eager Assistant**: praises the question, recommends a professional, ends with three offers
+- **Cream Minimalist** (only when asked): cream background, serif headline with one italic word, terracotta accent. Most people read this one as simply nice design, so it fails the glance test unless the audience spends all day looking at AI output.
 
-Pick the strain that *clashes hardest with the content*. The comedy is in the gap between a small subject and a huge voice.
+The comedy is in the gap between a small subject and a huge voice. Treat a sandwich like a Series B.
 
 ## When it already looks like AI
 
-More emoji is the least funny option. Try these first.
+Beyond adding more of the same, try these.
 
 1. **Nesting.** A summary of the summary. A TL;DR longer than the text. A card in a card in a card.
 2. **Scale.** A small thing becomes a framework with an acronym, three pillars and a roadmap.
@@ -60,12 +63,12 @@ More emoji is the least funny option. Try these first.
 5. **Broken fourth wall.** Leftover prompt debris: `[Your Company Name]`, "Here's a more human version:"
 6. **Self-awareness** (level 5+). The work denies being AI, in AI phrasing.
 
-## Funny, not cluttered
+## Funny, not just loud
 
 - **Deadpan.** Never explain the joke inside the work. The work believes in itself completely.
 - **Specific.** Jokes must grow out of the source. If you could swap the subject and keep the text, it's lazy.
 - **One screenshot-worthy joke.** Everything else sets it up.
-- **Stop early.** Length isn't slop. Keep text within about 3x the source, web pages within 8 sections, decks within 10 slides.
+- **Dense, not long.** Cram tells into every line and every corner instead of adding pages. Keep text within about 5x the source, web pages within 8 sections, decks within 10 slides.
 
 ## Lines not to cross
 
@@ -84,7 +87,7 @@ End your chat reply with this. Keep it out of the file, and use only scores the 
 ```
 🏅 Certificate of Authentic Slop
 Before: 12 (Suspiciously human) → After: 187 (Reeks)
-Level 3 · Cream Minimalist
+Level 3 · Classic Purple
 Best joke: <one line>
 Next: <what you'd add if the user says "again">
 ```

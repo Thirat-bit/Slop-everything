@@ -1,6 +1,24 @@
 # Joke bank: web, slides, images, charts
 
-Build web pages as one self-contained HTML file that opens directly, works on a phone and has buttons that do something. If it isn't good-looking, it won't look like AI. Check it in a browser before delivering if you can.
+Build web pages as one self-contained HTML file that opens directly, works on a phone and has buttons that do something. Check it in a browser before delivering if you can.
+
+The aim is the startup landing page every AI produces when nobody stops it. Whatever the user asked for, a menu, an invitation, a notice, becomes that landing page.
+
+## The first screen
+People judge from a screenshot of the top of the page, so load it. At 1100px wide and about 1100px tall, all of these should be visible:
+
+1. Full-bleed `#667eea → #764ba2 → #f093fb` gradient, with big blurry glowing blobs
+2. Glass navbar: emoji logo, invented product name ending in AI, .ai, Hub or Flow, and a glowing "Get Started" button
+3. Pill badge: "✨ Introducing [thing] 2.0 — Now AI-Powered"
+4. Huge centered headline, extra bold, with gradient text on the key phrase, in the shape "isn't just X. It's Y." or "Reimagine / Unlock / Elevate [tiny thing]"
+5. Subtitle that chains at least three buzzwords
+6. Twin buttons with emoji: "🚀 Get Started Free" and "▶ Watch Demo"
+7. "⭐⭐⭐⭐⭐ Loved by [absurd number and audience]" with a row of overlapping emoji avatars
+8. Glass cards along the bottom edge with emoji icons in gradient squares: at least three, peeking above the fold
+9. Emoji floating around the hero (🚀 ✨ 💡 plus the subject's own emoji)
+10. A chat bubble in the corner from an assistant that shouldn't exist: "👋 Hi! I'm [Thing]GPT. How can I help you today?"
+
+Keep hero padding tight so it all fits. The real facts go in glass cards here, or in one plain line, so they stay easy to find.
 
 ## Classic Purple
 - `#667eea → #764ba2` gradients, gradient hero text, floating blurry blobs, glassmorphism
@@ -15,8 +33,8 @@ Build web pages as one self-contained HTML file that opens directly, works on a 
 - Rounded cards with a colored left edge
 - Footer: "Made with intention in [real place from the source]"
 
-## Any strain
-Pick at most three, then invent one section that could only exist for this subject. Otherwise every page comes out the same.
+## Below the first screen
+Pick four or five, then invent one section that could only exist for this subject. Otherwise every page has the same jokes.
 
 - Three stats: the first sensible, the second odd, the third unhinged
 - Testimonials from whoever is least qualified (the owner's mother, the chicken)

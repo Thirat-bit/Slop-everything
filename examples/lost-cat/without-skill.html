@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost cat: Biscuit – $50 reward – 555-0142</title>
+<meta name="description" content="Lost orange cat, a bit fat. Last seen Tuesday, December 22 by the laundromat on Elm Street. $50 reward. Call 555-0142.">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: #fff6e5;
+    color: #2b1a0e;
+    font: 1.25rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-align: center;
+  }
+  main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+  h1 { font-size: clamp(3.25rem, 17vw, 7rem); font-weight: 900; line-height: 1; color: #b3261e; }
+  .photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    margin: 1.25rem 0;
+    background: #ffe0ad;
+    border: 4px solid #2b1a0e;
+    overflow: hidden;
+  }
+  .photo svg, .photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .photo img { object-fit: cover; }
+  h2 { font-size: clamp(2.5rem, 11vw, 4rem); line-height: 1.1; }
+  .looks { font-size: 1.5rem; }
+  .seen { margin: 1.25rem 0; }
+  .seen strong { display: block; font-size: 1.5rem; line-height: 1.3; }
+  .reward { font-size: 2.25rem; font-weight: 900; margin: 1.25rem 0 .75rem; }
+  .call {
+    display: block;
+    padding: 1rem;
+    background: #b3261e;
+    color: #fff;
+    font-size: clamp(1.75rem, 8vw, 2.75rem);
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: .5rem;
+  }
+  .call:hover { background: #8f1d17; }
+  .call:focus-visible { outline: 4px solid #2b1a0e; outline-offset: 4px; }
+  @media print {
+    body { background: #fff; font-size: 1.1rem; }
+    main { padding: 0; }
+    .photo { height: 3.5in; aspect-ratio: auto; }
+    .call { background: none; color: #000; border: 4px solid #000; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>LOST CAT</h1>
+
+  <div class="photo">
+    <!-- Drawing shown until a photo named biscuit.jpg is in this folder -->
+    <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of a round orange cat">
+      <path d="M290 250 Q370 250 350 180 Q345 160 330 172" fill="none" stroke="#d9731a" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="200" cy="222" rx="112" ry="72" fill="#ee8a2c"/>
+      <ellipse cx="200" cy="240" rx="62" ry="48" fill="#ffd9a3"/>
+      <path d="M98 205 q18 4 28 16 M92 230 q18 0 30 10 M302 205 q-18 4 -28 16 M308 230 q-18 0 -30 10" fill="none" stroke="#c25f10" stroke-width="8" stroke-linecap="round"/>
+      <path d="M135 90 L138 28 L185 62 Z M265 90 L262 28 L215 62 Z" fill="#ee8a2c" stroke="#ee8a2c" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M146 74 L148 46 L170 62 Z M254 74 L252 46 L230 62 Z" fill="#ffb9a0"/>
+      <ellipse cx="200" cy="112" rx="78" ry="62" fill="#ee8a2c"/>
+      <path d="M200 56 v22 M180 60 l4 18 M220 60 l-4 18" stroke="#c25f10" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="170" cy="108" r="9" fill="#2b1a0e"/>
+      <circle cx="230" cy="108" r="9" fill="#2b1a0e"/>
+      <path d="M192 126 h16 l-8 9 Z" fill="#b3261e"/>
+      <path d="M200 135 q-3 13 -17 11 M200 135 q3 13 17 11" fill="none" stroke="#2b1a0e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M145 128 l-42 -7 M145 138 l-42 5 M255 128 l42 -7 M255 138 l42 5" stroke="#2b1a0e" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="165" cy="286" rx="27" ry="13" fill="#ffd9a3"/>
+      <ellipse cx="235" cy="286" rx="27" ry="13" fill="#ffd9a3"/>
+    </svg>
+    <img src="biscuit.jpg" alt="Biscuit, an orange cat" onerror="this.remove()">
+  </div>
+
+  <h2>Biscuit</h2>
+  <p class="looks">Orange. A bit fat.</p>
+
+  <p class="seen">Last seen <strong>Tuesday, December 22<br>by the laundromat on Elm Street</strong></p>
+
+  <p>Comes if you have cheese.</p>
+
+  <p class="reward">$50 reward</p>
+  <a class="call" href="tel:555-0142">Call 555-0142</a>
+</main>
+</body>
+</html>

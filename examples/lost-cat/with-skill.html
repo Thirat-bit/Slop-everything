@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOST CAT: Biscuit, orange, a bit fat. $50 reward. Call 555-0142</title>
+<meta name="description" content="Lost cat. Biscuit is orange and a bit fat. Last seen Tuesday by the laundromat on Elm Street. Comes if you have cheese. $50 reward. Call 555-0142.">
+<meta property="og:title" content="LOST CAT: Biscuit. $50 reward. Call 555-0142">
+<meta property="og:description" content="Orange, a bit fat. Last seen Tuesday by the laundromat on Elm Street. Comes if you have cheese.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<style>
+  :root {
+    --indigo: #667eea;
+    --purple: #764ba2;
+    --pink: #f093fb;
+    --ink: #2a1a4a;
+    --grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: #f8f7ff;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #ffd76a; outline-offset: 3px; }
+
+  /* The facts. Always on screen. */
+  .facts {
+    position: sticky; top: 0; z-index: 30;
+    background: #fff; color: #1b1130;
+    border-bottom: 4px solid #ff8a1f;
+    padding: 9px 16px; text-align: center; font-size: 15px;
+  }
+  .facts a { font-weight: 800; white-space: nowrap; }
+
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 62%, #f093fb 118%);
+    color: #fff; padding: 14px 20px 44px;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; animation: blobFloat 13s ease-in-out infinite; }
+  .blob.a { width: 380px; height: 380px; background: #f093fb; top: -90px; left: -110px; }
+  .blob.b { width: 420px; height: 420px; background: #4facfe; top: 190px; right: -150px; animation-delay: -5s; }
+  .blob.c { width: 300px; height: 300px; background: #ff9f43; bottom: -140px; left: 32%; animation-delay: -9s; }
+  .floaty { position: absolute; font-size: 38px; animation: emojiFloat 5s ease-in-out infinite; pointer-events: none; }
+  @keyframes blobFloat { 50% { transform: translate(40px, 30px) scale(1.12); } }
+  @keyframes emojiFloat { 50% { transform: translateY(-16px) rotate(9deg); } }
+  @keyframes buttonGlow { 50% { box-shadow: 0 0 38px rgba(255, 215, 106, .95); } }
+  @keyframes dotPulse { 50% { opacity: .3; } }
+
+  nav {
+    position: relative; z-index: 2; max-width: 1060px; margin: 0 auto 22px;
+    display: flex; align-items: center; gap: 24px;
+    padding: 9px 10px 9px 20px; border-radius: 999px;
+    background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35);
+    backdrop-filter: blur(16px);
+  }
+  nav .logo { font-weight: 800; font-size: 19px; margin-right: auto; }
+  nav a { text-decoration: none; font-weight: 600; font-size: 15px; }
+  nav .go { background: #fff; color: var(--purple); padding: 9px 18px; border-radius: 999px; animation: buttonGlow 3s infinite; }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 1060px; margin: 0 auto; text-align: center; }
+  .pill {
+    display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .4); backdrop-filter: blur(10px);
+  }
+  h1 { font-size: clamp(38px, 6.4vw, 68px); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; margin: 14px 0 12px; }
+  h1 span, .end h2 span {
+    background: linear-gradient(90deg, #ffe58a, #ffb347, #ffd1f7);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { max-width: 720px; margin: 0 auto 18px; font-size: 18px; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 14px; border: 0;
+    font-weight: 800; font-size: 17px; text-decoration: none; transition: transform .2s;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn.main { background: #fff; color: #5b3490; animation: buttonGlow 3s infinite; }
+  .btn.ghost { background: rgba(255, 255, 255, .16); color: #fff; border: 1px solid rgba(255, 255, 255, .55); backdrop-filter: blur(10px); }
+  .loved { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 20px; font-size: 15px; font-weight: 600; }
+  .faces { display: flex; }
+  .faces i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--purple); display: grid; place-items: center; margin-left: -9px; }
+
+  .bento { display: grid; grid-template-columns: 270px 1fr 1fr; gap: 16px; text-align: left; }
+  .glass {
+    background: rgba(255, 255, 255, .9); color: var(--ink); border: 1px solid #fff; border-radius: 20px;
+    padding: 16px 18px; backdrop-filter: blur(14px); box-shadow: 0 14px 40px rgba(50, 20, 100, .28); transition: transform .25s;
+  }
+  .glass:hover { transform: translateY(-6px); }
+  .glass h3 { font-size: 19px; line-height: 1.25; margin: 8px 0 4px; }
+  .glass p { font-size: 15px; }
+  .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--grad); }
+  .photo { grid-row: span 2; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .photo img { display: none; width: 100%; height: 100%; max-height: 330px; object-fit: cover; border-radius: 12px; }
+  .photo svg { width: 100%; max-width: 230px; margin: 0 auto; }
+  .photo.has-photo img { display: block; }
+  .photo.has-photo .stand-in { display: none; }
+  .photo code { display: block; font-size: 13px; font-weight: 700; margin-top: 6px; }
+  .photo small { font-size: 13px; }
+
+  section { max-width: 1060px; margin: 0 auto; padding: 64px 20px 0; text-align: center; }
+  section h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
+  section h2 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { max-width: 640px; margin: 10px auto 28px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border-radius: 20px; padding: 24px; border: 1px solid #e4dcfa; box-shadow: 0 10px 30px rgba(102, 126, 234, .16); transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 18px 46px rgba(118, 75, 162, .3); }
+  .num { font-size: 58px; font-weight: 900; line-height: 1.1; color: var(--purple); }
+
+  .letters { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+  .letters li { display: flex; gap: 14px; align-items: flex-start; }
+  .letters b.big { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--grad); color: #fff; display: grid; place-items: center; font-size: 25px; }
+
+  .tier { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .tier.pop { background: var(--grad); color: #fff; transform: scale(1.04); }
+  .tier.pop:hover { transform: scale(1.04) translateY(-8px); }
+  .tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #ffd76a; color: #3a2300; padding: 3px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .price { font-size: 34px; font-weight: 900; }
+  .tier ul { list-style: none; padding: 0; text-align: left; margin: 6px 0 14px; }
+  .tier li { padding: 3px 0; }
+  .tier .btn { margin-top: auto; background: var(--grad); color: #fff; font-size: 16px; }
+  .tier.pop .btn { background: #fff; color: #5b3490; }
+
+  blockquote { text-align: left; }
+  blockquote footer { margin-top: 14px; font-weight: 700; font-size: 15px; }
+
+  details { background: #fff; border: 1px solid #e4dcfa; border-radius: 16px; padding: 16px 20px; margin: 0 auto 12px; max-width: 760px; text-align: left; }
+  summary { font-weight: 800; cursor: pointer; }
+  details p { margin-top: 8px; }
+
+  .end { max-width: none; margin-top: 64px; padding: 60px 20px 110px; color: #fff; background: linear-gradient(135deg, #667eea, #764ba2 75%); }
+  .end .lead { max-width: 700px; font-size: 18px; }
+  .end .tel { display: block; font-size: clamp(44px, 9vw, 92px); font-weight: 900; line-height: 1.1; text-decoration: none; margin-bottom: 22px; }
+  .end small { display: block; margin-top: 30px; font-size: 14px; }
+
+  .cookie {
+    position: fixed; left: 18px; bottom: 18px; z-index: 40; width: min(370px, calc(100vw - 110px));
+    background: #fff; border-radius: 18px; padding: 16px 18px; box-shadow: 0 16px 50px rgba(40, 10, 90, .4); font-size: 15px;
+  }
+  .cookie div { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .cookie button { border: 0; border-radius: 10px; padding: 9px 13px; font-weight: 700; font-size: 14px; background: #ece6fb; color: var(--ink); }
+  .cookie button:first-child { background: var(--grad); color: #fff; }
+
+  .chat { position: fixed; right: 18px; bottom: 18px; z-index: 41; text-align: right; }
+  .hey { display: inline-block; vertical-align: middle; margin-right: 10px; border: 0; background: #fff; color: var(--ink); border-radius: 16px 16px 4px 16px; padding: 11px 15px; font-size: 15px; font-weight: 600; box-shadow: 0 10px 34px rgba(40, 10, 90, .4); }
+  .chat-open { vertical-align: middle; border: 0; width: 60px; height: 60px; border-radius: 50%; font-size: 28px; background: var(--grad); box-shadow: 0 0 0 3px #fff, 0 10px 30px rgba(40, 10, 90, .5); }
+  .chat-box { width: min(300px, calc(100vw - 36px)); background: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px; text-align: left; font-size: 15px; box-shadow: 0 16px 50px rgba(40, 10, 90, .4); }
+  .chat-box .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #22b866; animation: dotPulse 1.6s infinite; }
+  .chat-box .say { margin: 8px 0 10px; background: #f1ecff; border-radius: 12px; padding: 10px 12px; }
+  .chat-box .asks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chat-box .asks button { border: 1px solid var(--purple); background: #fff; color: #5b3490; border-radius: 999px; padding: 6px 11px; font-size: 14px; font-weight: 600; }
+
+  dialog { border: 0; border-radius: 24px; padding: 28px; margin: auto; width: min(480px, calc(100vw - 32px)); color: var(--ink); text-align: center; }
+  dialog::backdrop { background: rgba(40, 15, 80, .7); backdrop-filter: blur(6px); }
+  .stage { position: relative; height: 110px; border-radius: 16px; background: linear-gradient(135deg, #e6e2ff, #ffe6fb); margin: 14px 0; overflow: hidden; font-size: 50px; }
+  .stage span { position: absolute; top: 18px; }
+  .stage .cheese { left: 28px; }
+  .stage .cat { right: 14px; }
+  dialog[open] .cat { animation: approach 3.4s ease-in-out infinite alternate; }
+  @keyframes approach { to { right: calc(100% - 158px); } }
+  dialog ol { text-align: left; padding-left: 22px; margin-bottom: 18px; }
+  dialog .btn { background: var(--grad); color: #fff; border: 0; }
+
+  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .7s; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 800px) {
+    nav a:not(.go) { display: none; }
+    .floaty, .hey { display: none; }
+    nav { gap: 10px; padding-left: 14px; }
+    nav .logo { font-size: 17px; white-space: nowrap; }
+    nav .go { padding: 9px 14px; white-space: nowrap; }
+    .pill { font-size: 13px; padding: 6px 12px; }
+    h1 { font-size: clamp(30px, 9.2vw, 58px); }
+    .facts { font-size: 14px; padding: 8px 12px; }
+    .sub { font-size: 17px; }
+    .bento { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .photo { grid-column: 1 / -1; grid-row: auto; }
+    .photo svg { max-width: 180px; }
+    .glass { padding: 14px; }
+    .three, .letters { grid-template-columns: 1fr; }
+    .tier.pop, .tier.pop:hover { transform: none; }
+    section { padding-top: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, dialog[open] .cat { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="facts" role="region" aria-label="Lost cat details">
+  <strong>LOST CAT: Biscuit.</strong> Orange, a bit fat. Last seen Tuesday by the laundromat on Elm Street. <strong>$50 reward.</strong>
+  <a href="tel:5550142">Call 555-0142</a>
+</div>
+
+<header class="hero">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <span class="floaty" style="top:120px;left:6%" aria-hidden="true">🚀</span>
+  <span class="floaty" style="top:290px;left:9%;animation-delay:-2s" aria-hidden="true">🧀</span>
+  <span class="floaty" style="top:110px;right:8%;animation-delay:-1s" aria-hidden="true">✨</span>
+  <span class="floaty" style="top:280px;right:7%;animation-delay:-3s" aria-hidden="true">🐈</span>
+  <span class="floaty" style="top:400px;right:16%;animation-delay:-4s" aria-hidden="true">💡</span>
+
+  <nav aria-label="Main">
+    <span class="logo">🐈 BiscuitFlow AI</span>
+    <a href="#framework">Framework</a>
+    <a href="#pricing">Cheese</a>
+    <a href="#faq">FAQ</a>
+    <a class="go" href="#framework">Get Started ✨</a>
+  </nav>
+
+  <div class="hero-inner">
+    <span class="pill">✨ Introducing Lost Cat 2.0 — Now Cheese-Powered</span>
+    <h1>Biscuit isn't just lost.<br>Biscuit is <span>fully remote.</span></h1>
+    <p class="sub">A seamless, cheese-native, end-to-end orange cat — a bit fat <strong>at scale</strong> — last seen leveraging the laundromat ecosystem on Elm Street.</p>
+    <div class="btns">
+      <a class="btn main" href="tel:5550142">🚀 Found Biscuit? Call 555-0142</a>
+      <button class="btn ghost" id="demo-open" type="button">▶ Watch Demo</button>
+    </div>
+    <div class="loved">
+      <span class="faces" aria-hidden="true"><i>🧀</i><i>🛋️</i><i>🧺</i><i>🐟</i><i>🧦</i></span>
+      <span>⭐⭐⭐⭐⭐ Loved by one household and 4,000,000 crumbs</span>
+    </div>
+
+    <div class="bento">
+      <div class="glass photo" id="photo">
+        <!-- Save a photo as biscuit.jpg next to this file and it replaces the drawing. -->
+        <img src="biscuit.jpg" alt="Photo of Biscuit, the lost cat" onload="document.getElementById('photo').classList.add('has-photo')">
+        <div class="stand-in">
+          <svg viewBox="0 0 240 200" role="img" aria-label="Cartoon of a round orange cat">
+            <path d="M188 160 q46 -8 32 -56 q-4 -14 -16 -8" fill="none" stroke="#f08a24" stroke-width="17" stroke-linecap="round"/>
+            <ellipse cx="120" cy="142" rx="86" ry="52" fill="#ff9f43"/>
+            <ellipse cx="120" cy="156" rx="50" ry="33" fill="#ffe0b8"/>
+            <path d="M74 52 L68 10 L106 32 Z M166 52 L172 10 L134 32 Z" fill="#ff9f43"/>
+            <path d="M79 40 L76 21 L94 32 Z M161 40 L164 21 L146 32 Z" fill="#ffc6c6"/>
+            <ellipse cx="120" cy="70" rx="58" ry="46" fill="#ffab57"/>
+            <path d="M120 27 v17 M104 30 l3 14 M136 30 l-3 14 M42 124 l22 6 M38 144 l22 2 M198 124 l-22 6 M202 144 l-22 2" stroke="#d96f10" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="98" cy="66" r="8" fill="#2a1a4a"/><circle cx="142" cy="66" r="8" fill="#2a1a4a"/>
+            <circle cx="101" cy="63" r="2.6" fill="#fff"/><circle cx="145" cy="63" r="2.6" fill="#fff"/>
+            <path d="M114 80 h12 l-6 7 Z" fill="#e8607a"/>
+            <path d="M120 87 q-8 10 -16 3 M120 87 q8 10 16 3" fill="none" stroke="#2a1a4a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M84 82 l-32 -4 M84 88 l-30 6 M156 82 l32 -4 M156 88 l30 6" stroke="#2a1a4a" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="92" cy="188" rx="21" ry="10" fill="#ffab57"/><ellipse cx="148" cy="188" rx="21" ry="10" fill="#ffab57"/>
+          </svg>
+          <code>[insert photo of Biscuit here]</code>
+          <small>Cartoon only. The real cat is less vector-based.</small>
+        </div>
+      </div>
+      <div class="glass"><div class="icon">🍊</div><h3>Orange, a bit fat</h3><p>An orange-first design with robust, enterprise-grade roundness.</p></div>
+      <div class="glass"><div class="icon">🧺</div><h3>Last seen Tuesday</h3><p>By the <strong>laundromat on Elm Street</strong>. A bold pivot into laundry.</p></div>
+      <div class="glass"><div class="icon">🧀</div><h3>Comes if you have cheese</h3><p>One simple integration. No cheese, no onboarding.</p></div>
+      <div class="glass"><div class="icon">💰</div><h3>$50 reward</h3><p>Call <a href="tel:5550142"><strong>555-0142</strong></a>. Pre-seed funding, but for noticing a cat.</p></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="reveal">
+    <h2>📊 Biscuit, <span>by the numbers</span></h2>
+    <p class="lead">In today's fast-paced world, a findable cat is no longer optional.</p>
+    <div class="three">
+      <div class="card"><div class="num">$50</div><p>reward, in dollars, a leading currency</p></div>
+      <div class="card"><div class="num">100%</div><p>of our Biscuits are currently out of office</p></div>
+      <div class="card"><div class="num">∞</div><p>total addressable cheese</p></div>
+    </div>
+  </section>
+
+  <section class="reveal" id="framework">
+    <h2>🧭 The <span>C.H.E.E.S.E.</span> Framework™</h2>
+    <p class="lead">Six proven pillars for unlocking a cat. It isn't just a snack — it's a retrieval strategy.</p>
+    <ol class="letters">
+      <li class="card"><b class="big">C</b><p><strong>Carry cheese.</strong> The foundation of any robust cheese strategy.</p></li>
+      <li class="card"><b class="big">H</b><p><strong>Head to Elm Street.</strong> Start at the laundromat. Delve.</p></li>
+      <li class="card"><b class="big">E</b><p><strong>Exclaim “Biscuit!”</strong> Not a shout. Not a whisper. A brand voice.</p></li>
+      <li class="card"><b class="big">E</b><p><strong>Extend the cheese.</strong> Let the cheese do the networking.</p></li>
+      <li class="card"><b class="big">S</b><p><strong>Spot the cat.</strong> Orange. A bit fat. Looking at your cheese.</p></li>
+      <li class="card"><b class="big">E</b><p><strong>Engage stakeholders.</strong> That's us. Call <a href="tel:5550142"><strong>555-0142</strong></a>.</p></li>
+    </ol>
+  </section>
+
+  <section class="reveal" id="pricing">
+    <h2>🧀 Simple, transparent <span>cheese</span></h2>
+    <p class="lead">Bring any plan. The $50 reward goes to you, which our investors have asked about.</p>
+    <div class="three">
+      <div class="card tier">
+        <h3>Starter</h3><div class="price">1 slice</div>
+        <ul><li>✅ One (1) cat, orange</li><li>✅ Basic eye contact</li><li>✅ Cheese</li></ul>
+        <a class="btn" href="tel:5550142">Call 555-0142</a>
+      </div>
+      <div class="card tier pop">
+        <span class="tag">⭐ Most Popular (with Biscuit)</span>
+        <h3>Pro</h3><div class="price">1 block</div>
+        <ul><li>✅ Same cat</li><li>✅ Priority purring</li><li>✅ More cheese</li></ul>
+        <a class="btn" href="tel:5550142">Call 555-0142</a>
+      </div>
+      <div class="card tier">
+        <h3>Enterprise</h3><div class="price">1 wheel</div>
+        <ul><li>✅ Still the same cat</li><li>✅ Dedicated lap manager</li><li>✅ Biscuit gets a bit fatter</li></ul>
+        <a class="btn" href="tel:5550142">Call 555-0142</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>💬 Trusted by <span>industry furniture</span></h2>
+    <p class="lead">Don't just take our word for it. Take a sofa's.</p>
+    <div class="three">
+      <blockquote class="card">⭐⭐⭐⭐⭐<p>“There's a Biscuit-shaped dent in me. It isn't just a dent. It's a vision.”</p><footer>🛋️ The Sofa, Head of Seating</footer></blockquote>
+      <blockquote class="card">⭐⭐⭐⭐⭐<p>“I was left on the counter for nine seconds. I have never felt so seen.”</p><footer>🧀 Some Cheddar, Former Cheddar</footer></blockquote>
+      <blockquote class="card">⭐⭐⭐⭐⭐<p>“Please come home. I'm full and nobody is screaming at me.”</p><footer>🥣 The Food Bowl, Chief Dinner Officer</footer></blockquote>
+    </div>
+  </section>
+
+  <section class="reveal" id="faq">
+    <h2>🙋 Frequently asked <span>questions</span></h2>
+    <p class="lead">Great question! Here are four.</p>
+    <details open><summary>Is the cat I'm looking at Biscuit?</summary><p>Is it orange? A bit fat? Interested in your cheese? Call <a href="tel:5550142"><strong>555-0142</strong></a>.</p></details>
+    <details><summary>How fat is “a bit fat”?</summary><p>A bit.</p></details>
+    <details><summary>What if I don't have cheese?</summary><p>Cheeseless environments are not officially supported. Call <a href="tel:5550142"><strong>555-0142</strong></a> anyway and tell us where you saw Biscuit.</p></details>
+    <details><summary>Does Biscuit integrate with my existing cat?</summary><p>It's on the roadmap.</p></details>
+  </section>
+
+  <section class="end">
+    <h2>In conclusion, <span>a cat is missing.</span></h2>
+    <p class="lead">Biscuit is orange and a bit fat, was last seen Tuesday by the laundromat on Elm Street, and comes if you have cheese. There is a $50 reward. Ultimately, home isn't just a place. It's where the cheese is.</p>
+    <a class="tel" href="tel:5550142">555-0142</a>
+    <button class="btn main" id="share" type="button">📣 Copy the details to share</button>
+    <small>Would you like me to (1) find Biscuit, (2) find Biscuit but in a table, or (3) become Biscuit?<br>🐈 BiscuitFlow AI — Made with 🧡 and an open can of tuna</small>
+  </section>
+</main>
+
+<div class="cookie" id="cookie" role="region" aria-label="Cookie notice" hidden>
+  <strong>🍪 We don't use cookies.</strong> We are looking for a Biscuit.
+  <div><button type="button">Accept Biscuit</button><button type="button">Manage crumbs</button></div>
+</div>
+
+<div class="chat">
+  <div class="chat-box" id="chat-box" hidden>
+    <strong><span class="dot"></span> BiscuitGPT</strong>
+    <p class="say" id="say" aria-live="polite">👋 Hi! I'm BiscuitGPT. First question: do you have cheese?</p>
+    <div class="asks">
+      <button type="button" data-say="Amazing! 🎉 Please call 555-0142 right now. I'm a chat bubble. I have no arms.">I saw Biscuit</button>
+      <button type="button" data-say="Certainly! You are now a qualified candidate. Take it to the laundromat on Elm Street and say “Biscuit”.">I have cheese</button>
+      <button type="button" data-say="Thank you for your honesty. This conversation has been escalated to a cheese shop.">No cheese</button>
+    </div>
+  </div>
+  <button class="hey" id="hey" type="button">👋 Hi! I'm BiscuitGPT. How can I help you today?</button>
+  <button class="chat-open" id="chat-open" type="button" aria-label="Chat with BiscuitGPT" aria-expanded="false" aria-controls="chat-box">🐱</button>
+</div>
+
+<dialog id="demo" aria-labelledby="demo-title">
+  <h2 id="demo-title">▶ Product demo</h2>
+  <div class="stage" aria-hidden="true"><span class="cheese">🧀</span><span class="cat">🐈</span></div>
+  <ol><li>Have cheese.</li><li>Biscuit comes.</li><li>Call <a href="tel:5550142"><strong>555-0142</strong></a>.</li></ol>
+  <form method="dialog"><button class="btn">Mind blown. Close.</button></form>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+  document.documentElement.classList.add('js');
+
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+
+  $('demo-open').addEventListener('click', () => $('demo').showModal());
+
+  // Waits for a scroll so it never covers the facts in the hero.
+  const showCookie = () => {
+    if (scrollY < document.querySelector('.hero').offsetHeight - 100) return;
+    $('cookie').hidden = false;
+    removeEventListener('scroll', showCookie);
+  };
+  addEventListener('scroll', showCookie, { passive: true });
+  $('cookie').querySelectorAll('button').forEach(b => b.addEventListener('click', () => $('cookie').remove()));
+
+  const toggleChat = open => {
+    $('chat-box').hidden = !open;
+    $('hey').hidden = true;
+    $('chat-open').setAttribute('aria-expanded', open);
+  };
+  $('chat-open').addEventListener('click', () => toggleChat($('chat-box').hidden));
+  document.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => { $('say').textContent = b.dataset.say; }));
+  $('hey').addEventListener('click', () => toggleChat(true));
+
+  $('share').addEventListener('click', async () => {
+    const text = 'LOST CAT: Biscuit. Orange, a bit fat. Last seen Tuesday by the laundromat on Elm Street. Comes if you have cheese. $50 reward. Call 555-0142.';
+    try {
+      await navigator.clipboard.writeText(text);
+      $('share').textContent = '✅ Copied. You are now a thought leader.';
+    } catch {
+      prompt('Copy this:', text);
+    }
+  });
+</script>
+</body>
+</html>

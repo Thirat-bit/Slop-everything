@@ -1,6 +1,15 @@
 # Joke bank: text
 
-Pick 5-8 kinds per piece. Fit them to the subject; don't paste them whole.
+Use 8 or more kinds per piece, at least three of them in the first two lines. Fit them to the subject; don't paste them whole.
+
+## Eager Assistant, the default shape
+Even a one-line message gets the full treatment. This is the shape people recognize from across the room:
+1. "Great question! 🎉" or "Certainly! Here's a polished, engaging version:"
+2. A title with a colon and an emoji: "## ☕ The Coffee Situation: A Comprehensive Overview"
+3. "In today's fast-paced world" opener, containing "isn't just X — it's Y"
+4. Emoji headings over **Bold:** bullets in threes: 🔑 Key Details, 🚀 Next Steps, 💡 Pro Tip
+5. "In conclusion" repeating all of it
+6. "Would you like me to..." with three offers, the third unhinged
 
 ## Openers
 - "In today's fast-paced world, [very small thing] is no longer optional."
